@@ -48,7 +48,7 @@
   }
   .strip.foot { border-bottom: 0; border-top: 1px solid var(--ink); padding: 14px 0 36px; margin-top: auto; }
 
-  header { margin: clamp(48px, 10vw, 104px) 0 0; }
+  header { margin: clamp(56px, 10vw, 112px) 0 0; }
   .logo { width: clamp(220px, 38vw, 340px); height: auto; }
   h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .tag { letter-spacing: 0.22em; text-transform: uppercase; font-size: 13px; margin: 28px 0 0; }
@@ -64,7 +64,7 @@
   /* ---- Available now: covers + order ---- */
   .shelf {
     list-style: none; margin: 0; padding: 28px 0 0;
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 28px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 24px;
   }
   .book { display: flex; flex-direction: column; }
   .book figure { margin: 0 0 14px; aspect-ratio: 3 / 4; background: #e6e0d3; overflow: hidden; }
@@ -72,7 +72,11 @@
   .book .no { font-size: 11px; letter-spacing: 0.14em; color: var(--muted); }
   .book h3 { font: inherit; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; margin: 2px 0 4px; }
   .book p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
-  .book form { margin: auto 0 0; padding-top: 14px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .book .spec { margin-top: 8px; font-size: 11.5px; color: var(--ink); opacity: 0.75; }
+  a.order { display: inline-block; text-decoration: none; background: transparent; }
+  a.order:hover, a.order:focus-visible { background: var(--ink); color: var(--paper); }
+  .book form { margin: auto 0 0; padding-top: 14px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .book form label { order: -1; font-size: 12px; color: var(--muted); }
   .order {
     font: inherit; font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
     background: var(--yellow); color: var(--ink);
@@ -99,7 +103,7 @@
 
   .spacer { height: clamp(56px, 10vw, 110px); }
 
-  @media (max-width: 760px) {
+  @media (max-width: 860px) {
     .shelf { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 560px) {
@@ -114,11 +118,6 @@
 <body>
 <div class="page">
 
-  <div class="strip">
-    <span>Countyline Editions</span>
-    <span>Baltimore, MD</span>
-  </div>
-
   <header>
     <h1>Countyline Editions</h1>
     <img class="logo" src="/assets/logo-primary.png" width="1136" height="1200" alt="Countyline Editions">
@@ -126,9 +125,9 @@
   </header>
 
   <p class="about">
-    Countyline Editions is an independent photography imprint in Baltimore, Maryland, run by
-    Drew Poland. Zines, photobooks and collaborative publications, printed in limited editions
-    and mailed out by hand.
+    Countyline Editions is an independent photography imprint in Baltimore, Maryland.
+    Small-run publications by Drew Poland and invited photographers, centered on place,
+    community and everyday life. Printed in limited editions and mailed out by hand.
   </p>
 
   <!--
@@ -141,61 +140,72 @@
     <h2 id="available">Available now</h2>
     <ul class="shelf">
       <li class="book">
-        <figure><img src="/assets/001-local-skaters.jpg" alt="Local Skaters zine cover" loading="lazy"></figure>
-        <span class="no">No. 001</span>
-        <h3>Local Skaters</h3>
-        <p>Drew Poland. 6×9 in, full color. Companion zine to the exhibition.</p>
+        <figure><img src="/assets/004-local-document.jpg" alt="Local Document Issue 001 with its interdepartmental envelope" loading="lazy"></figure>
+        <span class="no">No. 004</span>
+        <h3>Local Document, Issue 001</h3>
+        <p>Chip Parker, Matt Sanchez, Jon Hughen, Joe Giordano. Four photographers documenting the places they call home: Sacramento, Austin, Manchester and Baltimore.</p>
+        <p class="spec">8.5 × 11 in · 48 pp · full color · numbered edition of 75, in a hand-stamped interdepartmental envelope</p>
         <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
           <input type="hidden" name="cmd" value="_xclick">
           <input type="hidden" name="business" value="drew.poland@gmail.com">
-          <input type="hidden" name="item_name" value="Local Skaters (Countyline No. 001)">
-          <input type="hidden" name="item_number" value="CE-001">
-          <input type="hidden" name="amount" value="14.00">
+          <input type="hidden" name="item_name" value="Local Document, Issue 001 (Countyline No. 004)">
+          <input type="hidden" name="item_number" value="CE-004">
+          <input type="hidden" name="amount" value="20.00">
           <input type="hidden" name="currency_code" value="USD">
           <input type="hidden" name="no_shipping" value="2">
           <input type="hidden" name="return" value="https://countylineeditions.com/?ordered=1">
           <input type="hidden" name="cancel_return" value="https://countylineeditions.com/">
-          <button class="order" type="submit">Order · $14</button>
+          <button class="order" type="submit">Order · $20</button>
           <label>Qty <select class="qty" name="quantity"><option>1</option><option>2</option><option>3</option></select></label>
         </form>
       </li>
       <li class="book">
-        <figure><img src="/assets/002-cover-of-dark.jpg" alt="Photograph from Cover of Dark" loading="lazy"></figure>
-        <span class="no">No. 002</span>
-        <h3>Cover of Dark, Vol. 1</h3>
-        <p>Drew Poland. Graffiti writers in Baltimore, after dark. Edition of 50.</p>
-        <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-          <input type="hidden" name="cmd" value="_xclick">
-          <input type="hidden" name="business" value="drew.poland@gmail.com">
-          <input type="hidden" name="item_name" value="Cover of Dark, Vol. 1 (Countyline No. 002)">
-          <input type="hidden" name="item_number" value="CE-002">
-          <input type="hidden" name="amount" value="22.00">
-          <input type="hidden" name="currency_code" value="USD">
-          <input type="hidden" name="no_shipping" value="2">
-          <input type="hidden" name="return" value="https://countylineeditions.com/?ordered=1">
-          <input type="hidden" name="cancel_return" value="https://countylineeditions.com/">
-          <button class="order" type="submit">Order · $22</button>
-          <label>Qty <select class="qty" name="quantity"><option>1</option><option>2</option><option>3</option></select></label>
-        </form>
-      </li>
-      <li class="book">
-        <figure><img src="/assets/003-route-222.jpg" alt="Route 222 zine with a print on a light table" loading="lazy"></figure>
+        <figure><img src="/assets/003-route-222.jpg" alt="Route 222 zine, white cover" loading="lazy" style="object-position: 100% 50%"></figure>
         <span class="no">No. 003</span>
         <h3>Route 222</h3>
-        <p>Drew Poland. 6×9 in, 52 pages, black and white. Maryland into Pennsylvania.</p>
+        <p>Drew Poland. Amish country and the everyday landscapes along Route 222.</p>
+        <p class="spec">9 × 6 in · 52 pp · black and white · uncoated stock</p>
         <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
           <input type="hidden" name="cmd" value="_xclick">
           <input type="hidden" name="business" value="drew.poland@gmail.com">
           <input type="hidden" name="item_name" value="Route 222 (Countyline No. 003)">
           <input type="hidden" name="item_number" value="CE-003">
-          <input type="hidden" name="amount" value="17.00">
+          <input type="hidden" name="amount" value="16.00">
           <input type="hidden" name="currency_code" value="USD">
           <input type="hidden" name="no_shipping" value="2">
           <input type="hidden" name="return" value="https://countylineeditions.com/?ordered=1">
           <input type="hidden" name="cancel_return" value="https://countylineeditions.com/">
-          <button class="order" type="submit">Order · $17</button>
+          <button class="order" type="submit">Order · $16</button>
           <label>Qty <select class="qty" name="quantity"><option>1</option><option>2</option><option>3</option></select></label>
         </form>
+      </li>
+      <li class="book">
+        <figure><img src="/assets/001-local-skaters.jpg" alt="Local Skaters exhibition companion zine" loading="lazy"></figure>
+        <span class="no">No. 001</span>
+        <h3>Local Skaters</h3>
+        <p>Drew Poland. Color portraits of the skatepark community in and around Baltimore. Companion to the exhibition.</p>
+        <p class="spec">6 × 9 in · 60 pp · full color</p>
+        <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+          <input type="hidden" name="cmd" value="_xclick">
+          <input type="hidden" name="business" value="drew.poland@gmail.com">
+          <input type="hidden" name="item_name" value="Local Skaters (Countyline No. 001)">
+          <input type="hidden" name="item_number" value="CE-001">
+          <input type="hidden" name="amount" value="16.00">
+          <input type="hidden" name="currency_code" value="USD">
+          <input type="hidden" name="no_shipping" value="2">
+          <input type="hidden" name="return" value="https://countylineeditions.com/?ordered=1">
+          <input type="hidden" name="cancel_return" value="https://countylineeditions.com/">
+          <button class="order" type="submit">Order · $16</button>
+          <label>Qty <select class="qty" name="quantity"><option>1</option><option>2</option><option>3</option></select></label>
+        </form>
+      </li>
+      <li class="book">
+        <figure><img src="/assets/002-cover-of-dark.jpg" alt="Cover of Dark Volume 1, black cover with silver lettering" loading="lazy"></figure>
+        <span class="no">No. 002</span>
+        <h3>Cover of Dark, Vol. 1 · CASPA edition</h3>
+        <p>Drew Poland. Graffiti writers in Baltimore. The standard edition of 50 is sold out. One final copy remains with an original handmade CASPA throw-up in silver ink on black cardstock.</p>
+        <p class="spec">8.5 × 11 in · 36 pp · black and white · 1 copy · $45</p>
+        <form><a class="order inquire" href="mailto:drew.poland@gmail.com?subject=Cover%20of%20Dark%20CASPA%20edition">Inquire</a></form>
       </li>
     </ul>
     <p class="terms">
@@ -210,23 +220,23 @@
     <ol class="list">
       <li>
         <span>001</span>
-        <span>Local Skaters <span class="note">Drew Poland. Companion zine to the exhibition.</span></span>
+        <span>Local Skaters <span class="note">Drew Poland. Companion to the Local Skaters exhibition.</span></span>
         <span class="status">2026</span>
       </li>
       <li>
         <span>002</span>
-        <span>Cover of Dark, Vol. 1 <span class="note">Drew Poland. Graffiti writers in Baltimore, after dark. Edition of 50.</span></span>
+        <span>Cover of Dark, Vol. 1 <span class="note">Drew Poland. Graffiti writers in Baltimore. First edition of 50, May 2026. Sold out; one CASPA edition remains.</span></span>
         <span class="status">2026</span>
       </li>
       <li>
         <span>003</span>
-        <span>Route 222 <span class="note">Drew Poland. Black-and-white place study.</span></span>
+        <span>Route 222 <span class="note">Drew Poland. Amish country and the landscapes along Route 222.</span></span>
         <span class="status">2026</span>
       </li>
       <li>
         <span>004</span>
-        <span>Local Document, Issue 001 <span class="note">Chip Parker, Matt Sanchez, Jon Hughen, Joe Giordano. Edition of 75.</span></span>
-        <span class="status">January 2027</span>
+        <span>Local Document, Issue 001 <span class="note">Chip Parker, Matt Sanchez, Jon Hughen, Joe Giordano. Numbered edition of 75.</span></span>
+        <span class="status">2027</span>
       </li>
     </ol>
   </section>
@@ -257,7 +267,7 @@
       <dt>Orders</dt>
       <dd>Above, through PayPal. Questions: <a href="mailto:drew.poland@gmail.com">drew.poland@gmail.com</a></dd>
       <dt>Stockists</dt>
-      <dd>Wholesale and consignment inquiries by <a href="mailto:drew.poland@gmail.com?subject=Countyline%20wholesale">email</a>.</dd>
+      <dd>Bookstores, galleries and skate shops: wholesale catalog on request by <a href="mailto:drew.poland@gmail.com?subject=Countyline%20wholesale">email</a>. Five-copy minimum on first orders, mixed titles welcome.</dd>
     </dl>
   </section>
 
