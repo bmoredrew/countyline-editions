@@ -133,7 +133,8 @@
   <!--
     Ordering: each form posts to PayPal checkout (PayPal, Venmo or card).
     PayPal collects the buyer's name, email and shipping address and emails
-    the order to the account below. To add a title, copy an <li class="book">,
+    the order to the account below. Shipping: `shipping` is the charge for the
+    first copy, `shipping2` for each additional copy. To add a title, copy an <li class="book">,
     change item_name, item_number and amount, and add its cover to /assets.
   -->
   <section aria-labelledby="available">
@@ -153,6 +154,8 @@
           <input type="hidden" name="amount" value="20.00">
           <input type="hidden" name="currency_code" value="USD">
           <input type="hidden" name="no_shipping" value="2">
+          <input type="hidden" name="shipping" value="5.00">
+          <input type="hidden" name="shipping2" value="1.00">
           <input type="hidden" name="return" value="https://countylineeditions.com/?ordered=1">
           <input type="hidden" name="cancel_return" value="https://countylineeditions.com/">
           <button class="order" type="submit">Order · $20</button>
@@ -173,6 +176,8 @@
           <input type="hidden" name="amount" value="16.00">
           <input type="hidden" name="currency_code" value="USD">
           <input type="hidden" name="no_shipping" value="2">
+          <input type="hidden" name="shipping" value="5.00">
+          <input type="hidden" name="shipping2" value="1.00">
           <input type="hidden" name="return" value="https://countylineeditions.com/?ordered=1">
           <input type="hidden" name="cancel_return" value="https://countylineeditions.com/">
           <button class="order" type="submit">Order · $16</button>
@@ -193,6 +198,8 @@
           <input type="hidden" name="amount" value="16.00">
           <input type="hidden" name="currency_code" value="USD">
           <input type="hidden" name="no_shipping" value="2">
+          <input type="hidden" name="shipping" value="5.00">
+          <input type="hidden" name="shipping2" value="1.00">
           <input type="hidden" name="return" value="https://countylineeditions.com/?ordered=1">
           <input type="hidden" name="cancel_return" value="https://countylineeditions.com/">
           <button class="order" type="submit">Order · $16</button>
@@ -209,8 +216,9 @@
       </li>
     </ul>
     <p class="terms">
-      Checkout through PayPal: PayPal, Venmo or card. Prices include shipping in the
-      continental US. Orders are packed and mailed by hand from Baltimore.
+      Checkout through PayPal: PayPal, Venmo or card. US shipping is $5 for the first
+      copy and $1 for each additional copy, added at checkout. Outside the US, email
+      before ordering. Orders are packed and mailed by hand from Baltimore.
     </p>
     <p class="terms" id="thanks" hidden><strong>Thank you.</strong> Your receipt is on its way from PayPal, and your order will be mailed shortly.</p>
   </section>
