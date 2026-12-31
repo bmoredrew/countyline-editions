@@ -4,19 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Countyline Editions</title>
-<meta name="description" content="Countyline Editions is a small photography imprint in Baltimore, Maryland. Zines and small-run publications.">
+<meta name="description" content="Countyline Editions is an independent photography imprint in Baltimore, Maryland. Zines, photobooks and collaborative publications in small runs.">
 <meta property="og:title" content="Countyline Editions">
-<meta property="og:description" content="A small photography imprint in Baltimore, Maryland. Zines and small-run publications.">
+<meta property="og:description" content="An independent photography imprint in Baltimore, Maryland. Zines, photobooks and collaborative publications in small runs.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://countylineeditions.com">
+<meta property="og:image" content="https://countylineeditions.com/assets/logo-primary.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/symbol.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
     --paper: #F2EDE3;
     --ink: #1a1a1a;
     --muted: #6f6a60;
+    /* Kit yellow. Used only for order buttons, so it always means "buy". */
+    --yellow: #E4B807;
     --gutter: clamp(20px, 6vw, 72px);
   }
   * { box-sizing: border-box; }
@@ -31,6 +36,7 @@
   }
   a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
   a:hover, a:focus-visible { background: var(--ink); color: var(--paper); text-decoration: none; outline: none; }
+  img { display: block; max-width: 100%; }
 
   .page { max-width: 980px; margin: 0 auto; padding: 0 var(--gutter); min-height: 100vh; display: flex; flex-direction: column; }
 
@@ -42,18 +48,12 @@
   }
   .strip.foot { border-bottom: 0; border-top: 1px solid var(--ink); padding: 14px 0 36px; margin-top: auto; }
 
-  h1 {
-    font-family: 'Oswald', 'Impact', 'Arial Narrow Bold', sans-serif;
-    font-weight: 700;
-    font-size: clamp(60px, 15.5vw, 172px);
-    line-height: 0.92;
-    letter-spacing: -0.01em;
-    text-transform: uppercase;
-    margin: clamp(48px, 11vw, 120px) 0 0;
-  }
-  .tag { letter-spacing: 0.22em; text-transform: uppercase; font-size: 13px; margin: 26px 0 0; }
+  header { margin: clamp(48px, 10vw, 104px) 0 0; }
+  .logo { width: clamp(220px, 38vw, 340px); height: auto; }
+  h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tag { letter-spacing: 0.22em; text-transform: uppercase; font-size: 13px; margin: 28px 0 0; }
 
-  .about { max-width: 58ch; margin: clamp(48px, 9vw, 96px) 0 0; }
+  .about { max-width: 58ch; margin: clamp(40px, 8vw, 80px) 0 0; }
 
   section { margin-top: clamp(48px, 9vw, 96px); }
   h2 {
@@ -61,6 +61,29 @@
     margin: 0; padding-bottom: 10px; border-bottom: 1px solid rgba(26,26,26,0.5);
   }
 
+  /* ---- Available now: covers + order ---- */
+  .shelf {
+    list-style: none; margin: 0; padding: 28px 0 0;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 28px;
+  }
+  .book { display: flex; flex-direction: column; }
+  .book figure { margin: 0 0 14px; aspect-ratio: 3 / 4; background: #e6e0d3; overflow: hidden; }
+  .book figure img { width: 100%; height: 100%; object-fit: cover; }
+  .book .no { font-size: 11px; letter-spacing: 0.14em; color: var(--muted); }
+  .book h3 { font: inherit; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; margin: 2px 0 4px; }
+  .book p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .book form { margin: auto 0 0; padding-top: 14px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .order {
+    font: inherit; font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    background: var(--yellow); color: var(--ink);
+    border: 1px solid var(--ink); border-radius: 0;
+    padding: 9px 14px; cursor: pointer;
+  }
+  .order:hover, .order:focus-visible { background: var(--ink); color: var(--yellow); outline: none; }
+  .qty { font: inherit; font-size: 12px; background: transparent; border: 1px solid rgba(26,26,26,0.4); padding: 7px 6px; color: var(--ink); }
+  .terms { font-size: 12px; color: var(--muted); margin: 28px 0 0; max-width: 62ch; }
+
+  /* ---- Catalog ---- */
   .list { list-style: none; margin: 0; padding: 0; }
   .list li {
     display: grid; grid-template-columns: 4.5ch 1fr auto; column-gap: 2ch; align-items: baseline;
@@ -76,7 +99,11 @@
 
   .spacer { height: clamp(56px, 10vw, 110px); }
 
+  @media (max-width: 760px) {
+    .shelf { grid-template-columns: 1fr 1fr; }
+  }
   @media (max-width: 560px) {
+    .shelf { grid-template-columns: 1fr; }
     .list li { grid-template-columns: 4.5ch 1fr; }
     .list .status { grid-column: 2; text-align: left; color: var(--muted); }
     .contact { grid-template-columns: 1fr; row-gap: 0; }
@@ -93,14 +120,90 @@
   </div>
 
   <header>
-    <h1>Countyline<br>Editions</h1>
-    <p class="tag">Photo zines / small runs</p>
+    <h1>Countyline Editions</h1>
+    <img class="logo" src="/assets/logo-primary.png" width="1136" height="1200" alt="Countyline Editions">
+    <p class="tag">Photo zines / photobooks / small runs</p>
   </header>
 
   <p class="about">
-    Countyline Editions is a small photography imprint run by Drew Poland in Baltimore, Maryland.
-    Zines and small-run publications, printed in limited editions and mailed out by hand.
+    Countyline Editions is an independent photography imprint in Baltimore, Maryland, run by
+    Drew Poland. Zines, photobooks and collaborative publications, printed in limited editions
+    and mailed out by hand.
   </p>
+
+  <!--
+    Ordering: each form posts to PayPal checkout (PayPal, Venmo or card).
+    PayPal collects the buyer's name, email and shipping address and emails
+    the order to the account below. To add a title, copy an <li class="book">,
+    change item_name, item_number and amount, and add its cover to /assets.
+  -->
+  <section aria-labelledby="available">
+    <h2 id="available">Available now</h2>
+    <ul class="shelf">
+      <li class="book">
+        <figure><img src="/assets/001-local-skaters.jpg" alt="Local Skaters zine cover" loading="lazy"></figure>
+        <span class="no">No. 001</span>
+        <h3>Local Skaters</h3>
+        <p>Drew Poland. 6×9 in, full color. Companion zine to the exhibition.</p>
+        <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+          <input type="hidden" name="cmd" value="_xclick">
+          <input type="hidden" name="business" value="drew.poland@gmail.com">
+          <input type="hidden" name="item_name" value="Local Skaters (Countyline No. 001)">
+          <input type="hidden" name="item_number" value="CE-001">
+          <input type="hidden" name="amount" value="14.00">
+          <input type="hidden" name="currency_code" value="USD">
+          <input type="hidden" name="no_shipping" value="2">
+          <input type="hidden" name="return" value="https://countylineeditions.com/?ordered=1">
+          <input type="hidden" name="cancel_return" value="https://countylineeditions.com/">
+          <button class="order" type="submit">Order · $14</button>
+          <label>Qty <select class="qty" name="quantity"><option>1</option><option>2</option><option>3</option></select></label>
+        </form>
+      </li>
+      <li class="book">
+        <figure><img src="/assets/002-cover-of-dark.jpg" alt="Photograph from Cover of Dark" loading="lazy"></figure>
+        <span class="no">No. 002</span>
+        <h3>Cover of Dark, Vol. 1</h3>
+        <p>Drew Poland. Graffiti writers in Baltimore, after dark. Edition of 50.</p>
+        <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+          <input type="hidden" name="cmd" value="_xclick">
+          <input type="hidden" name="business" value="drew.poland@gmail.com">
+          <input type="hidden" name="item_name" value="Cover of Dark, Vol. 1 (Countyline No. 002)">
+          <input type="hidden" name="item_number" value="CE-002">
+          <input type="hidden" name="amount" value="22.00">
+          <input type="hidden" name="currency_code" value="USD">
+          <input type="hidden" name="no_shipping" value="2">
+          <input type="hidden" name="return" value="https://countylineeditions.com/?ordered=1">
+          <input type="hidden" name="cancel_return" value="https://countylineeditions.com/">
+          <button class="order" type="submit">Order · $22</button>
+          <label>Qty <select class="qty" name="quantity"><option>1</option><option>2</option><option>3</option></select></label>
+        </form>
+      </li>
+      <li class="book">
+        <figure><img src="/assets/003-route-222.jpg" alt="Route 222 zine with a print on a light table" loading="lazy"></figure>
+        <span class="no">No. 003</span>
+        <h3>Route 222</h3>
+        <p>Drew Poland. 6×9 in, 52 pages, black and white. Maryland into Pennsylvania.</p>
+        <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+          <input type="hidden" name="cmd" value="_xclick">
+          <input type="hidden" name="business" value="drew.poland@gmail.com">
+          <input type="hidden" name="item_name" value="Route 222 (Countyline No. 003)">
+          <input type="hidden" name="item_number" value="CE-003">
+          <input type="hidden" name="amount" value="17.00">
+          <input type="hidden" name="currency_code" value="USD">
+          <input type="hidden" name="no_shipping" value="2">
+          <input type="hidden" name="return" value="https://countylineeditions.com/?ordered=1">
+          <input type="hidden" name="cancel_return" value="https://countylineeditions.com/">
+          <button class="order" type="submit">Order · $17</button>
+          <label>Qty <select class="qty" name="quantity"><option>1</option><option>2</option><option>3</option></select></label>
+        </form>
+      </li>
+    </ul>
+    <p class="terms">
+      Checkout through PayPal: PayPal, Venmo or card. Prices include shipping in the
+      continental US. Orders are packed and mailed by hand from Baltimore.
+    </p>
+    <p class="terms" id="thanks" hidden><strong>Thank you.</strong> Your receipt is on its way from PayPal, and your order will be mailed shortly.</p>
+  </section>
 
   <section aria-labelledby="pubs">
     <h2 id="pubs">Publications</h2>
@@ -150,9 +253,11 @@
       <dt>Instagram</dt>
       <dd><a href="https://www.instagram.com/countyline.editions/">@countyline.editions</a></dd>
       <dt>Editor</dt>
-      <dd><a href="https://www.drewpoland.com">drewpoland.com</a> / <a href="https://www.instagram.com/bmoredrewfoto/">@bmoredrewfoto</a></dd>
+      <dd><a href="https://drewpoland.com">drewpoland.com</a> / <a href="https://www.instagram.com/bmoredrewfoto/">@bmoredrewfoto</a></dd>
       <dt>Orders</dt>
-      <dd>Message on Instagram.</dd>
+      <dd>Above, through PayPal. Questions: <a href="mailto:drew.poland@gmail.com">drew.poland@gmail.com</a></dd>
+      <dt>Stockists</dt>
+      <dd>Wholesale and consignment inquiries by <a href="mailto:drew.poland@gmail.com?subject=Countyline%20wholesale">email</a>.</dd>
     </dl>
   </section>
 
@@ -164,5 +269,13 @@
   </div>
 
 </div>
+<script>
+  // Show a thank-you line after PayPal sends the buyer back.
+  if (new URLSearchParams(location.search).has('ordered')) {
+    var t = document.getElementById('thanks');
+    t.hidden = false;
+    t.scrollIntoView({ block: 'center' });
+  }
+</script>
 </body>
 </html>
